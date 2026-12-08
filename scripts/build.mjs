@@ -95,7 +95,8 @@ h1{font-size:clamp(22px,3.4vw,34px);text-align:center;font-weight:600;margin:10p
 .play .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.45)}
 .play .cover .c{position:relative;text-align:center;color:#fff}.play .cover .c img{position:static;filter:none;width:140px;height:140px;border-radius:16px;margin:0 auto 12px}
 .btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:12px 28px;cursor:pointer;text-decoration:none}
-.play iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.play iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 110px);border:0;background:#000}
+.play .wait{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cfd8ec;font-size:14px;pointer-events:none}
 .bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--top);color:#fff;font-size:14px}.bar button{background:#3a4057;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
 .tags a{display:inline-block;font-size:12.5px;background:#eef1f6;border-radius:999px;padding:3px 10px;margin:0 4px 6px 0;text-decoration:none}
 footer{background:var(--top);color:#9fb0d0;font-size:13px}footer .in{max-width:1180px;margin:auto;padding:22px 16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}footer a{color:#cfd8ec;text-decoration:none;margin-right:14px}
@@ -160,7 +161,7 @@ function gamePage(g, related, cats) {
 <div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>
 <section class="sec"><h2>Game serupa <a href="/kategori/${slugify(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
 ${gameArticle(g)}
-<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');document.getElementById('start').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';c.replaceWith(f);};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
+<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');document.getElementById('start').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';f.style.aspectRatio=${JSON.stringify(g.w+'/'+g.h)};var w=document.createElement('div');w.className='wait';w.textContent='Memuat game… game besar bisa butuh 10–30 detik. Jika macet, klik di area game.';c.replaceWith(f);p.insertBefore(w,p.firstChild);f.addEventListener('load',function(){setTimeout(function(){w.remove()},1500)});p.scrollIntoView({behavior:'smooth',block:'start'});};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
   return layout({ title: `${g.title} – Main Gratis di Browser | ${SITE.name}`, desc, canon: `/game/${g.slug}/`, body, cats, activeCat: slugify(g.cat), ld, ogImage: g.thumb });
 }
 
