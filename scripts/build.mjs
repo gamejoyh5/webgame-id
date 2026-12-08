@@ -1,0 +1,233 @@
+// Generator situs statis WebGame ID.
+// Mengambil daftar game dari feed resmi GameMonetize (izin embed), lalu membuat halaman HTML statis di /dist.
+// Jalankan: node scripts/build.mjs            (ambil feed online)
+//           node scripts/build.mjs --fixture  (pakai fixtures/sample.json untuk uji lokal)
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SITE = {
+  name: 'WebGame ID',
+  url: (process.env.SITE_URL || 'https://webgame-id.netlify.app').replace(/\/$/, ''),
+  tagline: 'Main game online gratis langsung di browser',
+  pages: Number(process.env.FEED_PAGES || 6), // 6 x 100 = 600 game
+};
+const OUT = path.resolve('dist');
+const useFixture = process.argv.includes('--fixture');
+
+// Nama kategori GameMonetize -> label Indonesia
+const CAT_ID = {
+  'Action': 'Aksi', 'Adventure': 'Petualangan', 'Arcade': 'Arcade', 'Puzzle': 'Puzzle', 'Racing': 'Balap',
+  'Shooting': 'Tembak-tembakan', 'Sports': 'Olahraga', 'Hypercasual': 'Kasual', 'Girls': 'Dandan & Fashion',
+  'Stickman': 'Stickman', 'Clicker': 'Clicker', 'Multiplayer': 'Multiplayer', 'Cooking': 'Memasak',
+  '3D': '3D', 'Soccer': 'Sepak Bola', 'Boys': 'Anak Laki-laki', 'Zombie': 'Zombie', 'Bejeweled': 'Match 3',
+  'Simulation': 'Simulasi', 'Strategy': 'Strategi', 'Io': '.io', '.IO': '.io', 'Kids': 'Anak-anak',
+  'Driving': 'Mengemudi', 'Car': 'Mobil', 'Idle': 'Idle', 'Running': 'Lari', '2 Player': '2 Pemain',
+  'Fighting': 'Pertarungan', 'Board': 'Papan', 'Cards': 'Kartu', 'Educational': 'Edukasi', 'Music': 'Musik',
+};
+const catLabel = (c) => CAT_ID[c] || c;
+
+const esc = (s = '') => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'game';
+const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+
+async function loadGames() {
+  if (useFixture) return JSON.parse(fs.readFileSync('fixtures/sample.json', 'utf8'));
+  const all = [];
+  for (let p = 1; p <= SITE.pages; p++) {
+    const res = await fetch(`https://gamemonetize.com/feed.php?format=0&num=100&page=${p}`);
+    if (!res.ok) throw new Error(`Feed GameMonetize gagal: HTTP ${res.status} (halaman ${p})`);
+    const arr = await res.json();
+    if (!Array.isArray(arr) || !arr.length) break;
+    all.push(...arr);
+  }
+  return all;
+}
+
+function normalize(raw) {
+  const seen = new Set();
+  const games = [];
+  for (const g of raw) {
+    if (!g || !g.url || !g.title || !/^https:\/\/html5\.gamemonetize\.(co|com)\//.test(g.url)) continue; // hanya embed resmi
+    let slug = slugify(g.title);
+    if (seen.has(slug)) slug = `${slug}-${g.id}`;
+    seen.add(slug);
+    games.push({
+      id: String(g.id), slug, title: String(g.title).trim(),
+      desc: String(g.description || '').trim(), how: String(g.instructions || '').trim(),
+      url: g.url, cat: String(g.category || 'Arcade').trim(), tags: String(g.tags || '').split(',').map((t) => t.trim()).filter(Boolean).slice(0, 8),
+      thumb: String(g.thumb || '').replace(/^http:/, 'https:'), w: Number(g.width) || 800, h: Number(g.height) || 600,
+    });
+  }
+  return games;
+}
+
+const CSS = `:root{--bg:#f3f5f8;--card:#fff;--ink:#1d2433;--muted:#5d6678;--top:#1f2333;--acc:#ff5a1f;--line:#e3e7ee}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}img{display:block;max-width:100%}
+.top{background:var(--top);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
+.logo{font-weight:900;letter-spacing:.5px;text-decoration:none;line-height:1}.logo b{color:var(--acc);font-size:20px}.logo small{display:block;font-size:10px;color:#9fb0d0;letter-spacing:2px}
+.menu{display:flex;gap:16px;margin-left:auto}.menu a{text-decoration:none;font-weight:600;font-size:14px;color:#e7ebf5}.menu a:hover{color:#fff}
+.search{display:flex}.search input{width:230px;border:0;border-radius:6px 0 0 6px;padding:8px 10px;font-size:14px}.search button{border:0;background:#5b6278;color:#fff;border-radius:0 6px 6px 0;padding:0 12px;cursor:pointer}
+.cats{background:#fff;border-bottom:1px solid var(--line)}.cats .in{max-width:1180px;margin:auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;background:#fff}.cats a:hover,.cats a.on{border-color:var(--acc);color:var(--acc)}
+main{max-width:1180px;margin:auto;padding:18px 16px 40px}
+h1{font-size:clamp(22px,3.4vw,34px);text-align:center;font-weight:600;margin:10px 0 20px;line-height:1.25}
+.sec{margin:22px 0}.sec h2{font-size:16px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 14px;display:flex;justify-content:space-between}.sec h2 a{font-size:13px;text-transform:none;color:var(--acc);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.g{text-decoration:none;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0002;transition:transform .15s}.g:hover{transform:translateY(-3px)}
+.g img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto;background:#dfe3ea}.g span{display:block;font-size:12.5px;font-weight:600;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{background:var(--card);border-radius:12px;padding:20px 24px;margin-top:28px;box-shadow:0 1px 3px #0001}.art h2{font-size:21px;margin:18px 0 6px}.art h3{font-size:17px;margin:14px 0 4px}.art p,.art li{color:var(--muted)}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}.crumb a{text-decoration:none;color:var(--acc)}
+.play{background:#000;border-radius:12px;overflow:hidden;position:relative}
+.play .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#111}
+.play .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.45)}
+.play .cover .c{position:relative;text-align:center;color:#fff}.play .cover .c img{position:static;filter:none;width:140px;height:140px;border-radius:16px;margin:0 auto 12px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:12px 28px;cursor:pointer;text-decoration:none}
+.play iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--top);color:#fff;font-size:14px}.bar button{background:#3a4057;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.tags a{display:inline-block;font-size:12.5px;background:#eef1f6;border-radius:999px;padding:3px 10px;margin:0 4px 6px 0;text-decoration:none}
+footer{background:var(--top);color:#9fb0d0;font-size:13px}footer .in{max-width:1180px;margin:auto;padding:22px 16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}footer a{color:#cfd8ec;text-decoration:none;margin-right:14px}
+#results:empty{display:none}
+@media(max-width:760px){.menu{display:none}.search{margin-left:auto}.search input{width:140px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}.art{padding:16px}}`;
+
+function layout({ title, desc, canon, body, cats, activeCat = '', ld = null, robots = 'index,follow', ogImage }) {
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE.url}${canon}">
+<meta name="robots" content="${robots}"><meta name="theme-color" content="#1f2333">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="id_ID">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE.url}${canon}">
+${ogImage ? `<meta property="og:image" content="${esc(ogImage)}"><meta name="twitter:card" content="summary_large_image">` : ''}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<style>${CSS}</style></head><body>
+<header class="top"><div class="in"><a class="logo" href="/"><b>WEBGAME</b><small>ID · GAME ONLINE</small></a>
+<nav class="menu"><a href="/trending/">🔥 Trending</a><a href="/terbaru/">⭐ Terbaru</a><a href="/pilihan/">🏆 Pilihan</a></nav>
+<form class="search" action="/cari/" role="search"><input name="q" type="search" placeholder="Cari game…" aria-label="Cari game"><button aria-label="Cari">🔍</button></form></div></header>
+<nav class="cats" aria-label="Kategori"><div class="in">${cats.map((c) => `<a href="/kategori/${c.slug}/"${c.slug === activeCat ? ' class="on"' : ''}>${esc(c.label)}</a>`).join('')}</div></nav>
+<main>${body}</main>
+<footer><div class="in"><div><a href="/tentang/">Tentang</a><a href="/privasi/">Privasi</a><a href="/sitemap.xml">Sitemap</a></div><div>© ${new Date().getFullYear()} ${SITE.name}. Game disediakan oleh GameMonetize dan pengembang masing-masing.</div></div></footer>
+</body></html>`;
+}
+
+const card = (g) => `<a class="g" href="/game/${g.slug}/" title="${esc(g.title)}"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"><span>${esc(g.title)}</span></a>`;
+const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;
+
+function write(rel, html) {
+  const file = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+
+function homeArticle(total, cats) {
+  const top = cats.slice(0, 6).map((c) => `<a href="/kategori/${c.slug}/">${esc(c.label)}</a>`).join(', ');
+  return `<article class="art"><h2>Main game online gratis di WebGame ID</h2>
+<p><strong>WebGame ID</strong> adalah kumpulan ${total}+ game HTML5 yang bisa langsung dimainkan di browser HP maupun PC, tanpa unduh dan tanpa install. Cukup buka halaman game, tekan tombol main, dan game langsung berjalan.</p>
+<h3>Banyak pilihan kategori</h3><p>Game dikelompokkan per kategori supaya mudah dicari, misalnya ${top}. Gunakan kolom pencarian di atas untuk menemukan game favoritmu dengan cepat.</p>
+<h3>Game resmi dan aman</h3><p>Semua game di situs ini dimuat langsung dari GameMonetize, penyedia game HTML5 yang memberi izin embed resmi kepada situs mitra. Setiap halaman game mencantumkan cara bermain, kategori, dan tag agar kamu tahu apa yang akan dimainkan.</p>
+<h3>Bisa dimainkan di HP</h3><p>Sebagian besar game mendukung layar sentuh. Untuk pengalaman terbaik di HP, putar layar ke mode lanskap dan gunakan tombol layar penuh pada halaman game.</p></article>`;
+}
+
+function gameArticle(g) {
+  const how = g.how ? `<h3>Cara main</h3><p>${esc(g.how)}</p>` : '';
+  return `<article class="art"><h2>Tentang ${esc(g.title)}</h2><p>${esc(g.desc) || `${esc(g.title)} adalah game ${esc(catLabel(g.cat)).toLowerCase()} yang bisa dimainkan gratis di browser.`}</p>${how}
+<h3>Info game</h3><ul><li>Kategori: <a href="/kategori/${slugify(g.cat)}/">${esc(catLabel(g.cat))}</a></li><li>Platform: browser HP dan PC (HTML5)</li><li>Harga: gratis</li><li>Penyedia: GameMonetize</li></ul>
+${g.tags.length ? `<div class="tags">${g.tags.map((t) => `<a href="/cari/?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}</article>`;
+}
+
+function gamePage(g, related, cats) {
+  const desc = clip(`Main ${g.title} gratis di browser, tanpa unduh. ${g.desc}`, 155);
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'VideoGame', name: g.title, url: `${SITE.url}/game/${g.slug}/`, image: g.thumb, description: clip(g.desc, 300), genre: catLabel(g.cat), gamePlatform: ['Web browser'], applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: catLabel(g.cat), item: `${SITE.url}/kategori/${slugify(g.cat)}/` },
+      { '@type': 'ListItem', position: 3, name: g.title, item: `${SITE.url}/game/${g.slug}/` }] }] };
+  const body = `<div class="crumb"><a href="/">Beranda</a> › <a href="/kategori/${slugify(g.cat)}/">${esc(catLabel(g.cat))}</a> › ${esc(g.title)}</div>
+<h1 style="text-align:left;margin:0 0 12px">${esc(g.title)}</h1>
+<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt=""><div class="c"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="140" height="140"><button class="btn" id="start">▶ Main sekarang</button></div></div>
+<div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>
+<section class="sec"><h2>Game serupa <a href="/kategori/${slugify(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
+${gameArticle(g)}
+<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');document.getElementById('start').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';c.replaceWith(f);};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
+  return layout({ title: `${g.title} – Main Gratis di Browser | ${SITE.name}`, desc, canon: `/game/${g.slug}/`, body, cats, activeCat: slugify(g.cat), ld, ogImage: g.thumb });
+}
+
+function listPage({ title, h1, desc, canon, list, cats, activeCat, intro }) {
+  const body = `<div class="crumb"><a href="/">Beranda</a> › ${esc(h1)}</div><h1>${esc(h1)}</h1>${intro ? `<p style="text-align:center;color:var(--muted);margin-top:-8px">${esc(intro)}</p>` : ''}${grid(list)}`;
+  return layout({ title, desc, canon, body, cats, activeCat });
+}
+
+async function main() {
+  const games = normalize(await loadGames());
+  if (games.length < 3) throw new Error(`Terlalu sedikit game (${games.length}); build dihentikan agar situs tidak kosong.`);
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.cpSync('static', OUT, { recursive: true });
+
+  // kategori, diurutkan menurut jumlah game
+  const byCat = new Map();
+  for (const g of games) { const s = slugify(g.cat); if (!byCat.has(s)) byCat.set(s, { slug: s, label: catLabel(g.cat), list: [] }); byCat.get(s).list.push(g); }
+  const cats = [...byCat.values()].sort((a, b) => b.list.length - a.list.length);
+
+  // urutan: feed = terbaru; "trending" & "pilihan" dipilih deterministik agar stabil antar-build
+  const latest = games;
+  const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const trending = [...games].sort((a, b) => hash(a.id + 't') - hash(b.id + 't'));
+  const picks = cats.flatMap((c) => c.list.slice(0, 3));
+
+  const homeLd = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/`, inLanguage: 'id-ID', potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/cari/?q={q}`, 'query-input': 'required name=q' } }] };
+  write('index.html', layout({
+    title: `${SITE.name} – Main Game Online Gratis di Browser HP & PC`,
+    desc: `Main ${games.length}+ game online gratis langsung di browser HP dan PC tanpa unduh: aksi, balap, puzzle, memasak, olahraga, dan banyak lagi di ${SITE.name}.`,
+    canon: '/', cats, ld: homeLd,
+    body: `<h1>WebGame ID — Main Game Online Gratis Langsung di Browser</h1>
+<section class="sec"><h2>✸ Game terbaru <a href="/terbaru/">Lihat semua</a></h2>${grid(latest.slice(0, 24))}</section>
+<section class="sec"><h2>🏆 Game pilihan <a href="/pilihan/">Lihat semua</a></h2>${grid(picks.slice(0, 16))}</section>
+<section class="sec"><h2>🔥 Sedang trending <a href="/trending/">Lihat semua</a></h2>${grid(trending.slice(0, 24))}</section>
+${homeArticle(games.length, cats)}`,
+  }));
+
+  write('terbaru/index.html', listPage({ title: `Game Terbaru – ${SITE.name}`, h1: 'Game Terbaru', desc: `Daftar game HTML5 terbaru yang bisa dimainkan gratis di browser HP dan PC di ${SITE.name}.`, canon: '/terbaru/', list: latest.slice(0, 120), cats }));
+  write('trending/index.html', listPage({ title: `Game Trending – ${SITE.name}`, h1: 'Game Trending', desc: `Game online yang sedang ramai dimainkan, gratis dan tanpa unduh di ${SITE.name}.`, canon: '/trending/', list: trending.slice(0, 120), cats }));
+  write('pilihan/index.html', listPage({ title: `Game Pilihan – ${SITE.name}`, h1: 'Game Pilihan', desc: `Game pilihan dari tiap kategori di ${SITE.name}: aksi, balap, puzzle, dan lainnya, gratis di browser.`, canon: '/pilihan/', list: picks.slice(0, 120), cats }));
+
+  for (const c of cats) {
+    write(`kategori/${c.slug}/index.html`, listPage({
+      title: `Game ${c.label} Online Gratis – ${SITE.name}`, h1: `Game ${c.label}`,
+      desc: `Main ${c.list.length} game ${c.label.toLowerCase()} online gratis di browser HP dan PC, tanpa unduh, di ${SITE.name}.`,
+      canon: `/kategori/${c.slug}/`, list: c.list, cats, activeCat: c.slug,
+      intro: `${c.list.length} game ${c.label.toLowerCase()} yang bisa langsung dimainkan.`,
+    }));
+  }
+
+  for (const g of games) {
+    const pool = byCat.get(slugify(g.cat)).list.filter((x) => x !== g);
+    const related = (pool.length >= 12 ? pool : pool.concat(trending.filter((x) => x !== g && !pool.includes(x)))).slice(0, 12);
+    write(`game/${g.slug}/index.html`, gamePage(g, related, cats));
+  }
+
+  // pencarian (client-side, data kecil)
+  write('search.json', JSON.stringify(games.map((g) => [g.slug, g.title, g.thumb, catLabel(g.cat), g.tags.join(' ')])));
+  write('cari/index.html', layout({
+    title: `Cari Game – ${SITE.name}`, desc: `Cari game online gratis di ${SITE.name}.`, canon: '/cari/', cats, robots: 'noindex,follow',
+    body: `<h1 id="ttl">Cari game</h1><div class="grid" id="results"></div><p id="none" style="display:none;text-align:center;color:var(--muted)">Game tidak ditemukan. Coba kata lain.</p>
+<script>(async function(){var q=(new URLSearchParams(location.search).get('q')||'').trim(),t=document.getElementById('ttl');document.querySelector('.search input').value=q;if(!q)return;t.textContent='Hasil pencarian: '+q;var d=await (await fetch('/search.json')).json(),k=q.toLowerCase(),r=d.filter(function(x){return (x[1]+' '+x[3]+' '+x[4]).toLowerCase().indexOf(k)>-1}).slice(0,120),el=document.getElementById('results');if(!r.length){document.getElementById('none').style.display='block';return}el.innerHTML=r.map(function(x){var a=document.createElement('a');a.className='g';a.href='/game/'+x[0]+'/';var i=document.createElement('img');i.src=x[2];i.alt=x[1];i.loading='lazy';var s=document.createElement('span');s.textContent=x[1];a.append(i,s);return a.outerHTML}).join('')})();</script>`,
+  }));
+
+  const simple = (slug, h, html, d) => write(`${slug}/index.html`, layout({ title: `${h} – ${SITE.name}`, desc: d, canon: `/${slug}/`, cats, body: `<article class="art"><h1 style="text-align:left">${h}</h1>${html}</article>` }));
+  simple('tentang', 'Tentang WebGame ID', `<p>${SITE.name} adalah situs kumpulan game HTML5 gratis berbahasa Indonesia. Game dimuat dari GameMonetize, penyedia game HTML5 yang memberikan izin embed kepada situs mitra. Hak cipta tiap game tetap milik pengembangnya masing-masing.</p><p>Jika kamu pemilik game dan ingin game dihapus dari situs ini, hubungi GameMonetize atau kirim permintaan melalui halaman game di GameMonetize.</p>`, `Tentang ${SITE.name}, situs game online gratis berbahasa Indonesia.`);
+  simple('privasi', 'Kebijakan Privasi', `<p>${SITE.name} tidak meminta pendaftaran dan tidak menyimpan data pribadi pengunjung. Game yang dimuat dari GameMonetize dapat menampilkan iklan dan menggunakan cookie sesuai kebijakan GameMonetize dan mitra iklannya.</p>`, `Kebijakan privasi ${SITE.name}.`);
+
+  write('404.html', layout({ title: `Halaman tidak ditemukan – ${SITE.name}`, desc: 'Halaman tidak ditemukan.', canon: '/404.html', cats, robots: 'noindex', body: `<h1>Halaman tidak ditemukan</h1><p style="text-align:center"><a class="btn" href="/">Kembali ke beranda</a></p>${grid(trending.slice(0, 12))}` }));
+
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = ['/', '/terbaru/', '/trending/', '/pilihan/', '/tentang/', '/privasi/', ...cats.map((c) => `/kategori/${c.slug}/`), ...games.map((g) => `/game/${g.slug}/`)];
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /cari/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+
+  console.log(`OK: ${games.length} game, ${cats.length} kategori, ${urls.length} URL di sitemap.`);
+}
+
+main().catch((e) => { console.error('BUILD GAGAL:', e.message); process.exit(1); });
