@@ -25,6 +25,87 @@ const CAT_ID = {
   'Fighting': 'Pertarungan', 'Board': 'Papan', 'Cards': 'Kartu', 'Educational': 'Edukasi', 'Music': 'Musik',
 };
 const catLabel = (c) => CAT_ID[c] || c;
+const catSlug = (c) => slugify(catLabel(c));
+const MIN_CAT_INDEX = 6; // kategori dengan game lebih sedikit tidak diindeks (halaman tipis)
+
+// Deskripsi singkat per kategori (bahasa Indonesia) untuk halaman kategori dan teks game.
+const CAT_TEXT = {
+  'Racing': ['adu cepat di lintasan', 'Kuasai tikungan, pakai nitro di jalan lurus, dan kejar waktu terbaik.'],
+  'Driving': ['mengemudi kendaraan', 'Kendalikan kecepatan dan perhatikan rintangan di jalan.'],
+  'Car': ['mobil dan balapan', 'Atur kecepatan dan cari jalur paling efisien.'],
+  'Puzzle': ['mengasah otak lewat teka-teki', 'Pikirkan langkah sebelum bergerak; banyak level bisa diselesaikan dengan lebih dari satu cara.'],
+  'Action': ['aksi cepat dan seru', 'Perhatikan pola gerak musuh dan manfaatkan setiap power-up.'],
+  'Shooting': ['tembak-tembakan', 'Bidik dengan tenang, isi ulang di saat aman, dan cari posisi berlindung.'],
+  'Arcade': ['arcade klasik yang mudah dimainkan', 'Kejar skor tertinggi dan pelajari pola permainannya.'],
+  'Hypercasual': ['kasual yang cocok untuk main sebentar', 'Satu sesi hanya butuh beberapa menit, pas untuk mengisi waktu luang.'],
+  'Adventure': ['petualangan menjelajahi dunia game', 'Jelajahi setiap sudut peta untuk menemukan item tersembunyi.'],
+  'Sports': ['olahraga', 'Atur waktu dan tenaga dengan tepat untuk mengalahkan lawan.'],
+  'Soccer': ['sepak bola', 'Atur umpan dan waktu tendangan untuk mencetak gol.'],
+  'Girls': ['dandan, fashion, dan kreativitas', 'Padukan warna dan aksesori sesuai seleramu.'],
+  'Cooking': ['memasak dan mengelola dapur', 'Layani pelanggan dengan cepat dan urutkan pesanan dengan rapi.'],
+  'Stickman': ['stickman', 'Gerakannya sederhana, tapi butuh ketepatan waktu.'],
+  'Clicker': ['clicker dan idle', 'Investasikan hasil klik ke upgrade agar penghasilan bertambah otomatis.'],
+  'Idle': ['idle', 'Upgrade yang tepat membuat progres berjalan meski kamu tidak sedang bermain aktif.'],
+  'Multiplayer': ['bermain bersama pemain lain', 'Kerja sama dan strategi sering lebih penting daripada kecepatan.'],
+  '3D': ['dengan grafis 3D', 'Gunakan kamera dengan baik untuk melihat situasi di sekitarmu.'],
+  'Zombie': ['bertahan dari serangan zombie', 'Jaga jarak, hemat amunisi, dan kenali tipe zombie yang lebih kuat.'],
+  'Simulation': ['simulasi', 'Pelajari sistemnya pelan-pelan; keputusan kecil berpengaruh pada hasil akhir.'],
+  'Strategy': ['strategi', 'Rencanakan sumber daya dan susunan unit sebelum menyerang.'],
+  'Bejeweled': ['mencocokkan tiga', 'Cari kombinasi di bagian bawah papan untuk memicu reaksi berantai.'],
+  'Kids': ['ramah anak', 'Permainannya sederhana dan cocok dimainkan bersama keluarga.'],
+  'Boys': ['aksi dan tantangan', 'Ulangi level untuk mendapatkan skor dan bintang terbaik.'],
+};
+const catText = (c) => CAT_TEXT[c] || ['seru', 'Pelajari kontrolnya di level awal, lalu tingkatkan skormu.'];
+const hashStr = (s) => [...String(s)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+const pick = (arr, key) => arr[hashStr(key) % arr.length];
+
+const TAG_ID = { '1 player': '1 pemain', '2 player': '2 pemain', 'multiplayer': 'multiplayer', '3d': '3D', '2d': '2D', 'mobile': 'bisa di HP', 'kids': 'ramah anak', 'puzzle': 'puzzle', 'racing': 'balap', 'driving': 'mengemudi', 'shooting': 'tembak-tembakan', 'action': 'aksi', 'arcade': 'arcade', 'adventure': 'petualangan', 'sports': 'olahraga', 'casual': 'kasual', 'skill': 'ketangkasan', 'physics': 'fisika', 'cooking': 'memasak', 'zombie': 'zombie', 'car': 'mobil', 'cars': 'mobil', 'simulator': 'simulator', 'simulation': 'simulasi', 'strategy': 'strategi', 'match 3': 'match 3', 'clicker': 'clicker', 'idle': 'idle', 'stickman': 'stickman', 'soccer': 'sepak bola', 'football': 'sepak bola', 'basketball': 'basket', 'animal': 'hewan', 'animals': 'hewan', 'endless': 'tanpa akhir', 'runner': 'lari', 'running': 'lari', 'fighting': 'pertarungan', 'horror': 'horor', 'escape': 'kabur', 'drift': 'drift', 'parking': 'parkir', 'bike': 'motor', 'motorbike': 'motor', 'truck': 'truk', 'bus': 'bus', 'dress up': 'dandan', 'makeover': 'makeover', 'coloring': 'mewarnai', 'educational': 'edukasi', 'math': 'matematika', 'word': 'kata', 'cards': 'kartu', 'board': 'papan', 'shooter': 'penembak', 'sniper': 'sniper', 'war': 'perang', 'tank': 'tank', 'plane': 'pesawat', 'space': 'luar angkasa', 'battle': 'pertempuran', 'jump': 'lompat', 'platform': 'platform', 'platformer': 'platformer', 'pixel': 'piksel', 'retro': 'retro', 'christmas': 'Natal', 'halloween': 'Halloween', 'hyper casual': 'kasual', 'ball': 'bola', 'merge': 'gabung', 'tower defense': 'tower defense', 'survival': 'bertahan hidup', 'rpg': 'RPG', 'building': 'membangun', 'farm': 'pertanian', 'city': 'kota', 'robot': 'robot', 'dinosaur': 'dinosaurus' };
+const tagsId = (tags) => [...new Set(tags.map((x) => TAG_ID[x.toLowerCase()]).filter(Boolean))].slice(0, 6);
+
+// Terjemahkan petunjuk kontrol umum (bahasa Inggris dari feed) ke daftar bahasa Indonesia.
+function controlsId(how) {
+  const s = ' ' + String(how || '').toLowerCase() + ' ';
+  const out = [];
+  if (/\bwasd\b/.test(s) && /arrow/.test(s)) out.push('WASD atau tombol panah: bergerak/mengemudi');
+  else if (/\bwasd\b/.test(s)) out.push('WASD: bergerak');
+  else if (/arrow/.test(s)) out.push('Tombol panah: bergerak');
+  if (/mouse/.test(s) && /aim/.test(s)) out.push('Mouse: membidik');
+  else if (/mouse/.test(s)) out.push('Mouse: mengarahkan dan memilih');
+  if (/click|\blmb\b/.test(s)) out.push('Klik kiri: aksi utama');
+  if (/\bspace\b|spacebar/.test(s)) out.push('Spasi: aksi khusus (misalnya lompat atau rem)');
+  if (/\bshift\b/.test(s)) out.push('Shift: lari atau boost');
+  if (/\besc\b|pause/.test(s)) out.push('Esc atau P: jeda');
+  if (/touch|\btap\b|swipe|drag|mobile/.test(s)) out.push('HP: sentuh, tahan, atau geser layar');
+  if (/gamepad|controller/.test(s)) out.push('Mendukung gamepad');
+  return out;
+}
+
+function idText(g) {
+  const label = catLabel(g.cat).toLowerCase();
+  const [theme, tip] = catText(g.cat);
+  const tg = tagsId(g.tags).filter((x) => x.toLowerCase() !== label);
+  const open = pick([
+    `${g.title} adalah game ${label} bertema ${theme} yang bisa kamu mainkan gratis langsung di browser.`,
+    `Di ${g.title}, kamu bisa menikmati permainan ${theme} tanpa perlu mengunduh aplikasi apa pun.`,
+    `${g.title} termasuk game kategori ${catLabel(g.cat)} dengan permainan ${theme}, dan bisa dimainkan gratis di HP maupun PC.`,
+  ], g.id);
+  const mid = tg.length ? pick([
+    `Game ini memiliki ciri ${tg.join(', ')}.`,
+    `Ciri khasnya: ${tg.join(', ')}.`,
+    `Label game ini antara lain ${tg.join(', ')}.`,
+  ], g.id + 'm') : '';
+  const close = pick([
+    'Tekan tombol Main sekarang, tunggu game selesai dimuat, lalu ikuti petunjuk di layar.',
+    'Cukup tekan Main sekarang; game berjalan di dalam halaman ini tanpa install.',
+    'Untuk pengalaman terbaik di HP, gunakan mode layar penuh dan putar layar bila perlu.',
+  ], g.id + 'c');
+  return { intro: [open, mid, close].filter(Boolean).join(' '), tip, controls: controlsId(g.how) };
+}
+
+function fitTitle(name) {
+  for (const x of [`${name} – Main Gratis | ${SITE.name}`, `${name} | ${SITE.name}`, `${name} – Main Gratis`]) if (x.length <= 60) return x;
+  return clip(name, 60);
+}
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -104,7 +185,7 @@ footer{background:var(--top);color:#9fb0d0;font-size:13px}footer .in{max-width:1
 @media(max-width:760px){.menu{display:none}.search{margin-left:auto}.search input{width:140px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}.art{padding:16px}}`;
 
 function layout({ title, desc, canon, body, cats, activeCat = '', ld = null, robots = 'index,follow', ogImage }) {
-  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="_CAIJ62bXBug2PxYAN9xIKWwb_PAzFs5GofkeVYhkFs">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE.url}${canon}">
 <meta name="robots" content="${robots}"><meta name="theme-color" content="#1f2333">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="id_ID">
@@ -114,7 +195,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}"><meta name="twi
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <style>${CSS}</style></head><body>
 <header class="top"><div class="in"><a class="logo" href="/"><b>WEBGAME</b><small>ID · GAME ONLINE</small></a>
-<nav class="menu"><a href="/trending/">🔥 Trending</a><a href="/terbaru/">⭐ Terbaru</a><a href="/pilihan/">🏆 Pilihan</a></nav>
+<nav class="menu"><a href="/rekomendasi/">👍 Rekomendasi</a><a href="/terbaru/">⭐ Terbaru</a><a href="/pilihan/">🏆 Pilihan</a></nav>
 <form class="search" action="/cari/" role="search"><input name="q" type="search" placeholder="Cari game…" aria-label="Cari game"><button aria-label="Cari">🔍</button></form></div></header>
 <nav class="cats" aria-label="Kategori"><div class="in">${cats.map((c) => `<a href="/kategori/${c.slug}/"${c.slug === activeCat ? ' class="on"' : ''}>${esc(c.label)}</a>`).join('')}</div></nav>
 <main>${body}</main>
@@ -141,33 +222,37 @@ function homeArticle(total, cats) {
 }
 
 function gameArticle(g) {
-  const how = g.how ? `<h3>Cara main</h3><p>${esc(g.how)}</p>` : '';
-  return `<article class="art"><h2>Tentang ${esc(g.title)}</h2><p>${esc(g.desc) || `${esc(g.title)} adalah game ${esc(catLabel(g.cat)).toLowerCase()} yang bisa dimainkan gratis di browser.`}</p>${how}
-<h3>Info game</h3><ul><li>Kategori: <a href="/kategori/${slugify(g.cat)}/">${esc(catLabel(g.cat))}</a></li><li>Platform: browser HP dan PC (HTML5)</li><li>Harga: gratis</li><li>Penyedia: GameMonetize</li></ul>
+  const x = idText(g);
+  const ctrl = x.controls.length ? `<h3>Kontrol</h3><ul>${x.controls.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : `<h3>Kontrol</h3><p>Kontrol dijelaskan di layar awal game. Di HP, umumnya cukup sentuh atau geser layar.</p>`;
+  const orig = (g.desc || g.how) ? `<details style="margin-top:12px"><summary>Deskripsi asli dari pengembang (bahasa Inggris)</summary><div lang="en">${g.desc ? `<p>${esc(g.desc)}</p>` : ''}${g.how ? `<p><strong>Instructions:</strong> ${esc(g.how)}</p>` : ''}</div></details>` : '';
+  return `<article class="art"><h2>Tentang ${esc(g.title)}</h2><p>${esc(x.intro)}</p>${ctrl}
+<h3>Tips</h3><p>${esc(x.tip)}</p>
+<h3>Info game</h3><ul><li>Kategori: <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a></li><li>Platform: browser HP dan PC (HTML5)</li><li>Harga: gratis</li><li>Penyedia: GameMonetize</li></ul>${orig}
 ${g.tags.length ? `<div class="tags">${g.tags.map((t) => `<a href="/cari/?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}</article>`;
 }
 
 function gamePage(g, related, cats) {
-  const desc = clip(`Main ${g.title} gratis di browser, tanpa unduh. ${g.desc}`, 155);
+  const x = idText(g);
+  const desc = clip(`Main ${g.title} gratis di browser HP & PC tanpa unduh. Game ${catLabel(g.cat).toLowerCase()} ${catText(g.cat)[0]}. ${x.tip}`, 155);
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'VideoGame', name: g.title, url: `${SITE.url}/game/${g.slug}/`, image: g.thumb, description: clip(g.desc, 300), genre: catLabel(g.cat), gamePlatform: ['Web browser'], applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+    { '@type': 'VideoGame', name: g.title, url: `${SITE.url}/game/${g.slug}/`, image: g.thumb, description: clip(x.intro, 300), genre: catLabel(g.cat), gamePlatform: ['Web browser'], applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${SITE.url}/` },
-      { '@type': 'ListItem', position: 2, name: catLabel(g.cat), item: `${SITE.url}/kategori/${slugify(g.cat)}/` },
+      { '@type': 'ListItem', position: 2, name: catLabel(g.cat), item: `${SITE.url}/kategori/${catSlug(g.cat)}/` },
       { '@type': 'ListItem', position: 3, name: g.title, item: `${SITE.url}/game/${g.slug}/` }] }] };
-  const body = `<div class="crumb"><a href="/">Beranda</a> › <a href="/kategori/${slugify(g.cat)}/">${esc(catLabel(g.cat))}</a> › ${esc(g.title)}</div>
+  const body = `<div class="crumb"><a href="/">Beranda</a> › <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a> › ${esc(g.title)}</div>
 <h1 style="text-align:left;margin:0 0 12px">${esc(g.title)}</h1>
 <div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt=""><div class="c"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="140" height="140"><button class="btn" id="start">▶ Main sekarang</button></div></div>
 <div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>
-<section class="sec"><h2>Game serupa <a href="/kategori/${slugify(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
+<section class="sec"><h2>Game serupa <a href="/kategori/${catSlug(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
 ${gameArticle(g)}
 <script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');document.getElementById('start').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';f.style.aspectRatio=${JSON.stringify(g.w+'/'+g.h)};var w=document.createElement('div');w.className='wait';w.textContent='Memuat game… game besar bisa butuh 10–30 detik. Jika macet, klik di area game.';c.replaceWith(f);p.insertBefore(w,p.firstChild);f.addEventListener('load',function(){setTimeout(function(){w.remove()},1500)});p.scrollIntoView({behavior:'smooth',block:'start'});};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
-  return layout({ title: `${g.title} – Main Gratis di Browser | ${SITE.name}`, desc, canon: `/game/${g.slug}/`, body, cats, activeCat: slugify(g.cat), ld, ogImage: g.thumb });
+  return layout({ title: fitTitle(g.title), desc, canon: `/game/${g.slug}/`, body, cats, activeCat: catSlug(g.cat), ld, ogImage: g.thumb });
 }
 
-function listPage({ title, h1, desc, canon, list, cats, activeCat, intro }) {
+function listPage({ title, h1, desc, canon, list, cats, activeCat, intro, robots }) {
   const body = `<div class="crumb"><a href="/">Beranda</a> › ${esc(h1)}</div><h1>${esc(h1)}</h1>${intro ? `<p style="text-align:center;color:var(--muted);margin-top:-8px">${esc(intro)}</p>` : ''}${grid(list)}`;
-  return layout({ title, desc, canon, body, cats, activeCat });
+  return layout({ title, desc, canon, body, cats, activeCat, robots });
 }
 
 async function main() {
@@ -178,13 +263,13 @@ async function main() {
 
   // kategori, diurutkan menurut jumlah game
   const byCat = new Map();
-  for (const g of games) { const s = slugify(g.cat); if (!byCat.has(s)) byCat.set(s, { slug: s, label: catLabel(g.cat), list: [] }); byCat.get(s).list.push(g); }
+  for (const g of games) { const s = catSlug(g.cat); if (!byCat.has(s)) byCat.set(s, { slug: s, label: catLabel(g.cat), raw: g.cat, list: [] }); byCat.get(s).list.push(g); }
   const cats = [...byCat.values()].sort((a, b) => b.list.length - a.list.length);
 
   // urutan: feed = terbaru; "trending" & "pilihan" dipilih deterministik agar stabil antar-build
   const latest = games;
   const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const trending = [...games].sort((a, b) => hash(a.id + 't') - hash(b.id + 't'));
+  const trending = [...games].sort((a, b) => hash(a.id + 't') - hash(b.id + 't')); // urutan acak tetap, BUKAN data popularitas
   const picks = cats.flatMap((c) => c.list.slice(0, 3));
 
   const homeLd = { '@context': 'https://schema.org', '@graph': [
@@ -196,12 +281,12 @@ async function main() {
     body: `<h1>WebGame ID — Main Game Online Gratis Langsung di Browser</h1>
 <section class="sec"><h2>✸ Game terbaru <a href="/terbaru/">Lihat semua</a></h2>${grid(latest.slice(0, 24))}</section>
 <section class="sec"><h2>🏆 Game pilihan <a href="/pilihan/">Lihat semua</a></h2>${grid(picks.slice(0, 16))}</section>
-<section class="sec"><h2>🔥 Sedang trending <a href="/trending/">Lihat semua</a></h2>${grid(trending.slice(0, 24))}</section>
+<section class="sec"><h2>👍 Rekomendasi untukmu <a href="/rekomendasi/">Lihat semua</a></h2>${grid(trending.slice(0, 24))}</section>
 ${homeArticle(games.length, cats)}`,
   }));
 
   write('terbaru/index.html', listPage({ title: `Game Terbaru – ${SITE.name}`, h1: 'Game Terbaru', desc: `Daftar game HTML5 terbaru yang bisa dimainkan gratis di browser HP dan PC di ${SITE.name}.`, canon: '/terbaru/', list: latest.slice(0, 120), cats }));
-  write('trending/index.html', listPage({ title: `Game Trending – ${SITE.name}`, h1: 'Game Trending', desc: `Game online yang sedang ramai dimainkan, gratis dan tanpa unduh di ${SITE.name}.`, canon: '/trending/', list: trending.slice(0, 120), cats }));
+  write('rekomendasi/index.html', listPage({ title: `Rekomendasi Game – ${SITE.name}`, h1: 'Rekomendasi Game', desc: `Rekomendasi game online gratis dari berbagai kategori yang bisa langsung dimainkan di browser HP dan PC di ${SITE.name}.`, canon: '/rekomendasi/', list: trending.slice(0, 120), cats }));
   write('pilihan/index.html', listPage({ title: `Game Pilihan – ${SITE.name}`, h1: 'Game Pilihan', desc: `Game pilihan dari tiap kategori di ${SITE.name}: aksi, balap, puzzle, dan lainnya, gratis di browser.`, canon: '/pilihan/', list: picks.slice(0, 120), cats }));
 
   for (const c of cats) {
@@ -209,12 +294,13 @@ ${homeArticle(games.length, cats)}`,
       title: `Game ${c.label} Online Gratis – ${SITE.name}`, h1: `Game ${c.label}`,
       desc: `Main ${c.list.length} game ${c.label.toLowerCase()} online gratis di browser HP dan PC, tanpa unduh, di ${SITE.name}.`,
       canon: `/kategori/${c.slug}/`, list: c.list, cats, activeCat: c.slug,
-      intro: `${c.list.length} game ${c.label.toLowerCase()} yang bisa langsung dimainkan.`,
+      intro: `${c.list.length} game ${c.label.toLowerCase()} bertema ${catText(c.raw)[0]} yang bisa langsung dimainkan gratis. ${catText(c.raw)[1]}`,
+      robots: c.list.length < MIN_CAT_INDEX ? 'noindex,follow' : 'index,follow',
     }));
   }
 
   for (const g of games) {
-    const pool = byCat.get(slugify(g.cat)).list.filter((x) => x !== g);
+    const pool = byCat.get(catSlug(g.cat)).list.filter((x) => x !== g);
     const related = (pool.length >= 12 ? pool : pool.concat(trending.filter((x) => x !== g && !pool.includes(x)))).slice(0, 12);
     write(`game/${g.slug}/index.html`, gamePage(g, related, cats));
   }
@@ -229,13 +315,16 @@ ${homeArticle(games.length, cats)}`,
 
   const simple = (slug, h, html, d) => write(`${slug}/index.html`, layout({ title: `${h} – ${SITE.name}`, desc: d, canon: `/${slug}/`, cats, body: `<article class="art"><h1 style="text-align:left">${h}</h1>${html}</article>` }));
   simple('tentang', 'Tentang WebGame ID', `<p>${SITE.name} adalah situs kumpulan game HTML5 gratis berbahasa Indonesia. Game dimuat dari GameMonetize, penyedia game HTML5 yang memberikan izin embed kepada situs mitra. Hak cipta tiap game tetap milik pengembangnya masing-masing.</p><p>Jika kamu pemilik game dan ingin game dihapus dari situs ini, hubungi GameMonetize atau kirim permintaan melalui halaman game di GameMonetize.</p>`, `Tentang ${SITE.name}, situs game online gratis berbahasa Indonesia.`);
-  simple('privasi', 'Kebijakan Privasi', `<p>${SITE.name} tidak meminta pendaftaran dan tidak menyimpan data pribadi pengunjung. Game yang dimuat dari GameMonetize dapat menampilkan iklan dan menggunakan cookie sesuai kebijakan GameMonetize dan mitra iklannya.</p>`, `Kebijakan privasi ${SITE.name}.`);
+  simple('privasi', 'Kebijakan Privasi', `<p>${SITE.name} tidak meminta pendaftaran dan tidak menyimpan data pribadi pengunjung. Game yang dimuat dari GameMonetize dapat menampilkan iklan dan menggunakan cookie sesuai kebijakan GameMonetize dan mitra iklannya.</p>`, `Kebijakan privasi ${SITE.name}: kami tidak meminta pendaftaran, dan game dari GameMonetize dapat memakai cookie serta iklan.`);
 
   write('404.html', layout({ title: `Halaman tidak ditemukan – ${SITE.name}`, desc: 'Halaman tidak ditemukan.', canon: '/404.html', cats, robots: 'noindex', body: `<h1>Halaman tidak ditemukan</h1><p style="text-align:center"><a class="btn" href="/">Kembali ke beranda</a></p>${grid(trending.slice(0, 12))}` }));
 
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ['/', '/terbaru/', '/trending/', '/pilihan/', '/tentang/', '/privasi/', ...cats.map((c) => `/kategori/${c.slug}/`), ...games.map((g) => `/game/${g.slug}/`)];
+  const urls = ['/', '/terbaru/', '/rekomendasi/', '/pilihan/', '/tentang/', '/privasi/', ...cats.filter((c) => c.list.length >= MIN_CAT_INDEX).map((c) => `/kategori/${c.slug}/`), ...games.map((g) => `/game/${g.slug}/`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  const redir = ['/trending/ /rekomendasi/ 301', '/trending/* /rekomendasi/ 301'];
+  for (const c of cats) { const old = slugify(c.raw); if (old !== c.slug) redir.push(`/kategori/${old}/ /kategori/${c.slug}/ 301`); }
+  write('_redirects', redir.join('\n') + '\n');
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /cari/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
   console.log(`OK: ${games.length} game, ${cats.length} kategori, ${urls.length} URL di sitemap.`);
