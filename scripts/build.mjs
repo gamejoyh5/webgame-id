@@ -34,12 +34,22 @@ const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return
 async function loadGames() {
   if (useFixture) return JSON.parse(fs.readFileSync('fixtures/sample.json', 'utf8'));
   const all = [];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let p = 1; p <= SITE.pages; p++) {
-    const res = await fetch(`https://gamemonetize.com/feed.php?format=0&num=100&page=${p}`);
-    if (!res.ok) throw new Error(`Feed GameMonetize gagal: HTTP ${res.status} (halaman ${p})`);
-    const arr = await res.json();
+    let arr = null;
+    for (let attempt = 1; attempt <= 4 && arr === null; attempt++) {
+      const res = await fetch(`https://gamemonetize.com/feed.php?format=0&num=100&page=${p}`);
+      if (res.ok) { arr = await res.json(); break; }
+      console.warn(`Feed halaman ${p}: HTTP ${res.status}, coba lagi (${attempt}/4)…`);
+      await sleep(res.status === 429 ? 4000 * attempt : 1500);
+    }
+    if (arr === null) {
+      if (all.length >= 100) { console.warn(`Feed halaman ${p} gagal, lanjut dengan ${all.length} game yang sudah ada.`); break; }
+      throw new Error(`Feed GameMonetize gagal (halaman ${p}).`);
+    }
     if (!Array.isArray(arr) || !arr.length) break;
     all.push(...arr);
+    await sleep(1200); // jeda agar tidak kena rate limit
   }
   return all;
 }
