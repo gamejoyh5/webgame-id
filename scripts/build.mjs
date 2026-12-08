@@ -228,7 +228,7 @@ function gameArticle(g) {
   return `<article class="art"><h2>Tentang ${esc(g.title)}</h2><p>${esc(x.intro)}</p>${ctrl}
 <h3>Tips</h3><p>${esc(x.tip)}</p>
 <h3>Info game</h3><ul><li>Kategori: <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a></li><li>Platform: browser HP dan PC (HTML5)</li><li>Harga: gratis</li><li>Penyedia: GameMonetize</li></ul>${orig}
-${g.tags.length ? `<div class="tags">${g.tags.map((t) => `<a href="/cari/?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}</article>`;
+${g.tags.length ? `<div class="tags">${g.tags.map((t) => `<a href="/cari/?q=${encodeURIComponent(t)}" rel="nofollow">#${esc(t)}</a>`).join('')}</div>` : ''}</article>`;
 }
 
 function gamePage(g, related, cats) {
@@ -242,7 +242,7 @@ function gamePage(g, related, cats) {
       { '@type': 'ListItem', position: 3, name: g.title, item: `${SITE.url}/game/${g.slug}/` }] }] };
   const body = `<div class="crumb"><a href="/">Beranda</a> › <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a> › ${esc(g.title)}</div>
 <h1 style="text-align:left;margin:0 0 12px">${esc(g.title)}</h1>
-<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt=""><div class="c"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="140" height="140"><button class="btn" id="start">▶ Main sekarang</button></div></div>
+<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt="Gambar latar ${esc(g.title)}" width="512" height="384" aria-hidden="true"><div class="c"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="140" height="140"><button class="btn" id="start">▶ Main sekarang</button></div></div>
 <div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>
 <section class="sec"><h2>Game serupa <a href="/kategori/${catSlug(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
 ${gameArticle(g)}
@@ -314,7 +314,7 @@ ${homeArticle(games.length, cats)}`,
   }));
 
   const simple = (slug, h, html, d) => write(`${slug}/index.html`, layout({ title: `${h} – ${SITE.name}`, desc: d, canon: `/${slug}/`, cats, body: `<article class="art"><h1 style="text-align:left">${h}</h1>${html}</article>` }));
-  simple('tentang', 'Tentang WebGame ID', `<p>${SITE.name} adalah situs kumpulan game HTML5 gratis berbahasa Indonesia. Game dimuat dari GameMonetize, penyedia game HTML5 yang memberikan izin embed kepada situs mitra. Hak cipta tiap game tetap milik pengembangnya masing-masing.</p><p>Jika kamu pemilik game dan ingin game dihapus dari situs ini, hubungi GameMonetize atau kirim permintaan melalui halaman game di GameMonetize.</p>`, `Tentang ${SITE.name}, situs game online gratis berbahasa Indonesia.`);
+  simple('tentang', 'Tentang WebGame ID', `<p>${SITE.name} adalah situs kumpulan game HTML5 gratis berbahasa Indonesia. Game dimuat dari GameMonetize, penyedia game HTML5 yang memberikan izin embed kepada situs mitra. Hak cipta tiap game tetap milik pengembangnya masing-masing.</p><p>Jika kamu pemilik game dan ingin game dihapus dari situs ini, hubungi GameMonetize atau kirim permintaan melalui halaman game di GameMonetize.</p>`, `Tentang ${SITE.name}: situs kumpulan game HTML5 gratis berbahasa Indonesia yang bisa dimainkan langsung di browser HP dan PC.`);
   simple('privasi', 'Kebijakan Privasi', `<p>${SITE.name} tidak meminta pendaftaran dan tidak menyimpan data pribadi pengunjung. Game yang dimuat dari GameMonetize dapat menampilkan iklan dan menggunakan cookie sesuai kebijakan GameMonetize dan mitra iklannya.</p>`, `Kebijakan privasi ${SITE.name}: kami tidak meminta pendaftaran, dan game dari GameMonetize dapat memakai cookie serta iklan.`);
 
   write('404.html', layout({ title: `Halaman tidak ditemukan – ${SITE.name}`, desc: 'Halaman tidak ditemukan.', canon: '/404.html', cats, robots: 'noindex', body: `<h1>Halaman tidak ditemukan</h1><p style="text-align:center"><a class="btn" href="/">Kembali ke beranda</a></p>${grid(trending.slice(0, 12))}` }));
@@ -325,7 +325,7 @@ ${homeArticle(games.length, cats)}`,
   const redir = ['/trending/ /rekomendasi/ 301', '/trending/* /rekomendasi/ 301'];
   for (const c of cats) { const old = slugify(c.raw); if (old !== c.slug) redir.push(`/kategori/${old}/ /kategori/${c.slug}/ 301`); }
   write('_redirects', redir.join('\n') + '\n');
-  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /cari/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
   console.log(`OK: ${games.length} game, ${cats.length} kategori, ${urls.length} URL di sitemap.`);
 }
