@@ -137,7 +137,7 @@ async function loadGames() {
 }
 
 // Game buatan sendiri (data/own-games.json) – teks bahasa Indonesia ditulis manual, tidak lewat feed.
-const OWN_HOSTS = /^https:\/\/(gamehihi\.com|game\.play-level-devil\.com|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
+const OWN_HOSTS = /^https:\/\/(gamehihi\.com|game\.play-level-devil\.com|jukir\.studios\.ai\.id|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
 function loadOwnGames() {
   const file = 'data/own-games.json';
   if (!fs.existsSync(file)) return [];
@@ -187,7 +187,7 @@ h1{font-size:clamp(22px,3.4vw,34px);text-align:center;font-weight:600;margin:10p
 .play{background:#000;border-radius:12px;overflow:hidden;position:relative}
 .play .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#111}
 .play .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.45)}
-.play .cover .c{position:relative;text-align:center;color:#fff}.play .cover .c img{position:static;filter:none;width:140px;height:140px;border-radius:16px;margin:0 auto 12px}
+.play .cover .c{position:relative;text-align:center;color:#fff}.play .cover .c img{position:static;filter:none;width:140px;height:140px;object-fit:cover;border-radius:16px;margin:0 auto 12px}
 .btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:12px 28px;cursor:pointer;text-decoration:none}
 .play iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 110px);border:0;background:#000}
 .play .wait{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cfd8ec;font-size:14px;pointer-events:none}

@@ -1,5 +1,32 @@
 [
   {
+    "id": "own-jukir-simulator",
+    "slug": "jukir-simulator",
+    "title": "Jukir Simulator",
+    "category": "Simulation",
+    "tags": [
+      "Simulation",
+      "Parking",
+      "Car",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://jukir.studios.ai.id/main/",
+    "thumb": "https://jukir.studios.ai.id/img/pratinjau.jpg",
+    "width": 1280,
+    "height": 720,
+    "developer": "studios.ai.id",
+    "intro": "Jukir Simulator mengajakmu menjadi juru parkir di depan minimarket dan pinggir pasar. Main sebagai Bang Udin atau Neng Lala: pilih slot kosong, beri aba-aba kiri, lurus, kanan sambil meniup peluit sampai mobil pas di tempatnya, lalu tagih ongkos parkir sebelum sopirnya kabur. Satu hari kerja berjalan dari pagi sampai malam, dengan jam ramai, mati lampu, dan malam Minggu yang makin sibuk. Kumpulkan tabungan untuk membeli peluit nyaring, senter, alat cuci mobil, dan hiasan pos. Gratis dimainkan di HP maupun PC tanpa unduh.",
+    "controls": [
+      "Ketuk slot hijau yang kosong (di laptop bisa tombol 1–6) untuk memilih tempat parkir",
+      "Tombol Kiri, Lurus, Kanan: mengatur arah buntut mobil",
+      "Tahan tombol peluit: mobil mundur; lepas untuk berhenti",
+      "Tekan Tagih saat pemilik mobil mau pulang"
+    ],
+    "tip": "Lepas peluit saat mobil sudah dekat pembatas, jangan terlalu mepet supaya tidak kena denda lecet. Di jam sore, utamakan mobil yang sudah lama menunggu agar tidak pergi.",
+    "metaDesc": "Main Jukir Simulator gratis di browser HP & PC: jadi juru parkir, beri aba-aba terus… terus… stop, dan tagih sebelum sopir kabur!"
+  },
+  {
     "id": "own-level-devil",
     "slug": "level-devil",
     "title": "Level Devil",
