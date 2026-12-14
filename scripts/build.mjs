@@ -137,7 +137,7 @@ async function loadGames() {
 }
 
 // Game buatan sendiri (data/own-games.json) – teks bahasa Indonesia ditulis manual, tidak lewat feed.
-const OWN_HOSTS = /^https:\/\/(gamehihi\.com|game\.play-level-devil\.com|jukir\.studios\.ai\.id|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
+const OWN_HOSTS = /^https:\/\/(gamehihi\.com|game\.play-level-devil\.com|jukir\.studios\.ai\.id|warkopsimulator\.pages\.dev|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
 function loadOwnGames() {
   const file = 'data/own-games.json';
   if (!fs.existsSync(file)) return [];

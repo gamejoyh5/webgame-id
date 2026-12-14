@@ -1,5 +1,33 @@
 [
   {
+    "id": "own-warkop-simulator",
+    "slug": "warkop-simulator",
+    "title": "Warkop Simulator: Malam yang Berulang",
+    "category": "Simulation",
+    "tags": [
+      "Simulation",
+      "Story",
+      "Mystery",
+      "Cooking",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://warkopsimulator.pages.dev/",
+    "thumb": "https://warkopsimulator.pages.dev/assets/og-image.jpg",
+    "width": 720,
+    "height": 1280,
+    "developer": "@ahmddzul",
+    "intro": "Warkop Simulator: Malam yang Berulang mengajakmu menjaga Warkop Mbah Kus dari jam 22.00 sampai 04.00. Setelah kontrak kerja tidak diperpanjang, kamu pulang kampung dan mengisi malam di balik etalase warkop: menyeduh kopi, membuat roti bakar dan mi, lalu menyajikannya sesuai mood tiap pelanggan. Dengarkan curhat para pengunjung, kumpulkan uang laci untuk membeli alat dan hiasan baru, dan cari tahu siapa sosok misterius yang selalu datang jam 03.33 di malam yang terus berulang. Gratis dimainkan di HP maupun PC tanpa unduh.",
+    "controls": [
+      "Ketuk atau klik layar untuk melanjutkan dialog",
+      "Ketuk bahan dan alat di meja untuk meracik pesanan pelanggan",
+      "Sajikan pesanan yang sesuai dengan mood pelanggan untuk dapat uang lebih",
+      "Tombol ⚙ di pojok kanan atas: pengaturan"
+    ],
+    "tip": "Perhatikan baik-baik cerita dan permintaan tiap pelanggan, karena petunjuk misteri malam tersimpan di obrolan mereka. Sisihkan uang laci untuk membeli alat di Katalog Pakde agar pelayanan makin cepat.",
+    "metaDesc": "Main Warkop Simulator gratis di browser HP & PC: jaga warkop jam 22.00–04.00, racik kopi sesuai mood pelanggan, dan ungkap misteri malam yang berulang!"
+  },
+  {
     "id": "own-jukir-simulator",
     "slug": "jukir-simulator",
     "title": "Jukir Simulator",
