@@ -1,5 +1,34 @@
 [
   {
+    "id": "own-juragan-dapur-simulator",
+    "slug": "juragan-dapur-simulator",
+    "title": "Juragan Dapur Simulator",
+    "category": "Simulation",
+    "tags": [
+      "Simulation",
+      "Cooking",
+      "Business",
+      "Management",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://simulator.jentiskitchen.id/",
+    "external": true,
+    "thumb": "https://simulator.jentiskitchen.id/shop/juragan/art/og-game.jpg",
+    "width": 720,
+    "height": 1280,
+    "developer": "Jentis Kitchen",
+    "intro": "Juragan Dapur Simulator adalah game simulasi bisnis kuliner rumahan. Kamu baru saja kena PHK dan hanya punya modal Rp 2 juta plus resep rahasia nenek. Mulai dari dapur kecil di rumah petak, marinasi daging, simpan stok di freezer, terima pesanan, lalu kirim ke pelanggan dengan motor. Hadapi pelanggan yang cuma nge-PING, tante yang suka utang, sampai selebgram yang minta gratisan. Kerjakan misi, belanja di toko, pasang iklan, cari mitra, dan kembangkan dapurmu sampai jadi juragan. Gratis dimainkan di HP maupun PC tanpa unduh.",
+    "controls": [
+      "Masukkan nama panggilan dan nama dapur, lalu pilih Bu atau Pak dan tekan Play as guest (atau masuk dengan Google agar progres tersimpan)",
+      "Ketuk Marinate untuk meracik daging marinasi dan mengisi stok freezer",
+      "Buka menu Orders untuk menerima pesanan dan Deliveries untuk mengirimnya",
+      "Gunakan Missions, Shop, Ads, dan Partners untuk mengembangkan usaha"
+    ],
+    "tip": "Jaga stok freezer tetap terisi sebelum pesanan ramai, dan perhatikan kebersihan dapur. Kerjakan misi harian untuk tambahan modal sebelum membeli peralatan baru.",
+    "metaDesc": "Main Juragan Dapur Simulator gratis di browser HP & PC: dari kena PHK sampai jadi juragan daging marinasi. Terima pesanan, kirim, dan kembangkan dapurmu!"
+  },
+  {
     "id": "own-warkop-simulator",
     "slug": "warkop-simulator",
     "title": "Warkop Simulator: Malam yang Berulang",

@@ -137,14 +137,14 @@ async function loadGames() {
 }
 
 // Game buatan sendiri (data/own-games.json) – teks bahasa Indonesia ditulis manual, tidak lewat feed.
-const OWN_HOSTS = /^https:\/\/(gamehihi\.com|game\.play-level-devil\.com|jukir\.studios\.ai\.id|warkopsimulator\.pages\.dev|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
+const OWN_HOSTS = /^https:\/\/(gamehihi\.com|game\.play-level-devil\.com|jukir\.studios\.ai\.id|simulator\.jentiskitchen\.id|warkopsimulator\.pages\.dev|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
 function loadOwnGames() {
   const file = 'data/own-games.json';
   if (!fs.existsSync(file)) return [];
   return JSON.parse(fs.readFileSync(file, 'utf8')).filter((g) => g && g.title && OWN_HOSTS.test(g.url || '')).map((g) => ({
     own: true, id: String(g.id), slug: g.slug || slugify(g.title), title: String(g.title).trim(), desc: '', how: '',
     url: g.url, cat: g.category || 'Puzzle', tags: g.tags || [], thumb: g.thumb, w: Number(g.width) || 800, h: Number(g.height) || 600,
-    developer: g.developer || '', intro: g.intro, tip: g.tip, controls: g.controls || [], metaDesc: g.metaDesc || '',
+    developer: g.developer || '', external: g.external === true, intro: g.intro, tip: g.tip, controls: g.controls || [], metaDesc: g.metaDesc || '',
   }));
 }
 
@@ -185,7 +185,7 @@ h1{font-size:clamp(22px,3.4vw,34px);text-align:center;font-weight:600;margin:10p
 .art{background:var(--card);border-radius:12px;padding:20px 24px;margin-top:28px;box-shadow:0 1px 3px #0001}.art h2{font-size:21px;margin:18px 0 6px}.art h3{font-size:17px;margin:14px 0 4px}.art p,.art li{color:var(--muted)}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:10px}.crumb a{text-decoration:none;color:var(--acc)}
 .play{background:#000;border-radius:12px;overflow:hidden;position:relative}
-.play .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#111;cursor:pointer}
+.play .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#111;cursor:pointer;text-decoration:none}
 .play .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:filter .2s}.play .cover:hover img{filter:brightness(.6)}
 .pbtn{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:19px;padding:14px 32px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:transform .15s,filter .15s}.pbtn svg{width:18px;height:18px;fill:#fff}.play .cover:hover .pbtn,.pbtn:focus-visible{transform:scale(1.06);filter:brightness(1.08)}@media(max-width:600px){.pbtn{font-size:16px;padding:11px 24px}.pbtn svg{width:15px;height:15px}}
 .btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:12px 28px;cursor:pointer;text-decoration:none}
@@ -255,11 +255,12 @@ function gamePage(g, related, cats) {
       { '@type': 'ListItem', position: 3, name: g.title, item: `${SITE.url}/game/${g.slug}/` }] }] };
   const body = `<div class="crumb"><a href="/">Beranda</a> › <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a> › ${esc(g.title)}</div>
 <h1 style="text-align:left;margin:0 0 12px">${esc(g.title)}</h1>
-<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="1280" height="720" fetchpriority="high"><button class="pbtn" id="start" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>Main sekarang</button></div>
-<div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>
+${g.external ? `<div class="play" id="play"><a class="cover" href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="1280" height="720" fetchpriority="high"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>Main sekarang</span></a>
+<div class="bar"><span>Game dibuka di tab baru (situs resmi pengembang)</span></div></div>` : `<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="1280" height="720" fetchpriority="high"><button class="pbtn" id="start" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>Main sekarang</button></div>
+<div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>`}
 <section class="sec"><h2>Game serupa <a href="/kategori/${catSlug(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
 ${gameArticle(g)}
-<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');p.querySelector('.cover').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';f.style.aspectRatio=${JSON.stringify(g.w+'/'+g.h)};var w=document.createElement('div');w.className='wait';w.textContent='Memuat game… game besar bisa butuh 10–30 detik. Jika macet, klik di area game.';c.replaceWith(f);p.insertBefore(w,p.firstChild);f.addEventListener('load',function(){setTimeout(function(){w.remove()},1500)});p.scrollIntoView({behavior:'smooth',block:'start'});};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
+${g.external ? '' : `<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');p.querySelector('.cover').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';f.style.aspectRatio=${JSON.stringify(g.w+'/'+g.h)};var w=document.createElement('div');w.className='wait';w.textContent='Memuat game… game besar bisa butuh 10–30 detik. Jika macet, klik di area game.';c.replaceWith(f);p.insertBefore(w,p.firstChild);f.addEventListener('load',function(){setTimeout(function(){w.remove()},1500)});p.scrollIntoView({behavior:'smooth',block:'start'});};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`}`;
   return layout({ title: fitTitle(g.title), desc, canon: `/game/${g.slug}/`, body, cats, activeCat: catSlug(g.cat), ld, ogImage: g.thumb });
 }
 
