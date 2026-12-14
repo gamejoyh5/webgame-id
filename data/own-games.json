@@ -1,0 +1,18 @@
+[
+  {
+    "id": "own-2048-time-rush",
+    "slug": "2048-time-rush",
+    "title": "2048 Time Rush",
+    "category": "Puzzle",
+    "tags": ["Puzzle", "Merge", "Math", "1 Player", "Mobile"],
+    "url": "https://gamehihi.com/wp-content/uploads/2026/12/gamehihi-2048-time-rush.html?lang=id",
+    "thumb": "/img/2048-time-rush.jpg",
+    "width": 960,
+    "height": 640,
+    "developer": "Nguyễn Tiến Sáng",
+    "intro": "2048 Time Rush adalah versi cepat dari puzzle angka 2048 yang klasik. Kamu hanya punya 60 detik, tapi setiap kali menggabungkan ubin, waktumu bertambah – makin besar angka yang digabung, makin banyak bonus waktunya. Atur setiap geseran, buat gabungan beruntun, dan lihat seberapa tinggi skormu sebelum waktu habis. Bisa dimainkan gratis di HP maupun PC tanpa unduh.",
+    "controls": ["Geser layar (HP) atau tombol panah / WASD (PC): menggeser semua ubin", "Dua ubin dengan angka sama bergabung menjadi dua kali lipat", "Setiap gabungan menambah waktu; gabungan besar menambah lebih banyak"],
+    "tip": "Kumpulkan angka terbesar di satu sudut dan usahakan gabungan beruntun agar waktu terus bertambah.",
+    "metaDesc": "Main 2048 Time Rush gratis di browser HP & PC: gabungkan ubin dalam 60 detik, setiap gabungan menambah waktu. Kejar skor tertinggi!"
+  }
+]

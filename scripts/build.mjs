@@ -81,6 +81,7 @@ function controlsId(how) {
 }
 
 function idText(g) {
+  if (g.own) return { intro: g.intro, tip: g.tip, controls: g.controls };
   const label = catLabel(g.cat).toLowerCase();
   const [theme, tip] = catText(g.cat);
   const tg = tagsId(g.tags).filter((x) => x.toLowerCase() !== label);
@@ -135,8 +136,20 @@ async function loadGames() {
   return all;
 }
 
-function normalize(raw) {
-  const seen = new Set();
+// Game buatan sendiri (data/own-games.json) – teks bahasa Indonesia ditulis manual, tidak lewat feed.
+const OWN_HOSTS = /^https:\/\/(gamehihi\.com|[a-z0-9-]+\.phuongdev\.workers\.dev)\//;
+function loadOwnGames() {
+  const file = 'data/own-games.json';
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, 'utf8')).filter((g) => g && g.title && OWN_HOSTS.test(g.url || '')).map((g) => ({
+    own: true, id: String(g.id), slug: g.slug || slugify(g.title), title: String(g.title).trim(), desc: '', how: '',
+    url: g.url, cat: g.category || 'Puzzle', tags: g.tags || [], thumb: g.thumb, w: Number(g.width) || 800, h: Number(g.height) || 600,
+    developer: g.developer || '', intro: g.intro, tip: g.tip, controls: g.controls || [], metaDesc: g.metaDesc || '',
+  }));
+}
+
+function normalize(raw, taken = []) {
+  const seen = new Set(taken);
   const games = [];
   for (const g of raw) {
     if (!g || !g.url || !g.title || !/^https:\/\/html5\.gamemonetize\.(co|com)\//.test(g.url)) continue; // hanya embed resmi
@@ -217,7 +230,7 @@ function homeArticle(total, cats) {
   return `<article class="art"><h2>Main game online gratis di WebGame ID</h2>
 <p><strong>WebGame ID</strong> adalah kumpulan ${total}+ game HTML5 yang bisa langsung dimainkan di browser HP maupun PC, tanpa unduh dan tanpa install. Cukup buka halaman game, tekan tombol main, dan game langsung berjalan.</p>
 <h3>Banyak pilihan kategori</h3><p>Game dikelompokkan per kategori supaya mudah dicari, misalnya ${top}. Gunakan kolom pencarian di atas untuk menemukan game favoritmu dengan cepat.</p>
-<h3>Game resmi dan aman</h3><p>Semua game di situs ini dimuat langsung dari GameMonetize, penyedia game HTML5 yang memberi izin embed resmi kepada situs mitra. Setiap halaman game mencantumkan cara bermain, kategori, dan tag agar kamu tahu apa yang akan dimainkan.</p>
+<h3>Game resmi dan aman</h3><p>Sebagian besar game di situs ini dimuat langsung dari GameMonetize, penyedia game HTML5 yang memberi izin embed resmi kepada situs mitra, ditambah beberapa game buatan pengembang kami sendiri. Setiap halaman game mencantumkan cara bermain, kategori, dan tag agar kamu tahu apa yang akan dimainkan.</p>
 <h3>Bisa dimainkan di HP</h3><p>Sebagian besar game mendukung layar sentuh. Untuk pengalaman terbaik di HP, putar layar ke mode lanskap dan gunakan tombol layar penuh pada halaman game.</p></article>`;
 }
 
@@ -227,13 +240,13 @@ function gameArticle(g) {
   const orig = (g.desc || g.how) ? `<details style="margin-top:12px"><summary>Deskripsi asli dari pengembang (bahasa Inggris)</summary><div lang="en">${g.desc ? `<p>${esc(g.desc)}</p>` : ''}${g.how ? `<p><strong>Instructions:</strong> ${esc(g.how)}</p>` : ''}</div></details>` : '';
   return `<article class="art"><h2>Tentang ${esc(g.title)}</h2><p>${esc(x.intro)}</p>${ctrl}
 <h3>Tips</h3><p>${esc(x.tip)}</p>
-<h3>Info game</h3><ul><li>Kategori: <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a></li><li>Platform: browser HP dan PC (HTML5)</li><li>Harga: gratis</li><li>Penyedia: GameMonetize</li></ul>${orig}
+<h3>Info game</h3><ul><li>Kategori: <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a></li><li>Platform: browser HP dan PC (HTML5)</li><li>Harga: gratis</li><li>${g.own ? `Pengembang: ${esc(g.developer)}` : 'Penyedia: GameMonetize'}</li></ul>${orig}
 ${g.tags.length ? `<div class="tags">${g.tags.map((t) => `<a href="/cari/?q=${encodeURIComponent(t)}" rel="nofollow">#${esc(t)}</a>`).join('')}</div>` : ''}</article>`;
 }
 
 function gamePage(g, related, cats) {
   const x = idText(g);
-  const desc = clip(`Main ${g.title} gratis di browser HP & PC tanpa unduh. Game ${catLabel(g.cat).toLowerCase()} ${catText(g.cat)[0]}. ${x.tip}`, 155);
+  const desc = g.metaDesc ? clip(g.metaDesc, 155) : clip(`Main ${g.title} gratis di browser HP & PC tanpa unduh. Game ${catLabel(g.cat).toLowerCase()} ${catText(g.cat)[0]}. ${x.tip}`, 155);
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'VideoGame', name: g.title, url: `${SITE.url}/game/${g.slug}/`, image: g.thumb, description: clip(x.intro, 300), genre: catLabel(g.cat), gamePlatform: ['Web browser'], applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -256,7 +269,8 @@ function listPage({ title, h1, desc, canon, list, cats, activeCat, intro, robots
 }
 
 async function main() {
-  const games = normalize(await loadGames());
+  const own = loadOwnGames();
+  const games = [...own, ...normalize(await loadGames(), own.map((g) => g.slug))];
   if (games.length < 3) throw new Error(`Terlalu sedikit game (${games.length}); build dihentikan agar situs tidak kosong.`);
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.cpSync('static', OUT, { recursive: true });
