@@ -1,17 +1,53 @@
 [
   {
+    "id": "own-level-devil",
+    "slug": "level-devil",
+    "title": "Level Devil",
+    "category": "Arcade",
+    "tags": [
+      "Platformer",
+      "Skill",
+      "Jump",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://game.play-level-devil.com/level-devil-games/level-devil/level-devil/index.html",
+    "thumb": "/img/level-devil.jpg",
+    "width": 854,
+    "height": 480,
+    "developer": "Unept",
+    "intro": "Level Devil adalah game platformer yang kelihatannya sederhana: cukup lari dari kiri ke kanan dan masuk ke pintu. Tapi hati-hati, level ini suka menjebak! Lantai bisa tiba-tiba runtuh, duri muncul entah dari mana, dan pintu keluar bisa kabur saat kamu mendekat. Hafalkan setiap jebakan, coba lagi tanpa menyerah, dan buktikan kamu bisa menamatkan semua level. Main gratis di HP maupun PC tanpa unduh.",
+    "controls": [
+      "Tombol panah kiri/kanan atau A/D (PC): bergerak",
+      "Tombol panah atas, W atau Spasi (PC): melompat",
+      "Di HP: gunakan tombol arah di layar"
+    ],
+    "tip": "Jangan terburu-buru. Setiap kali kalah, ingat letak jebakannya – di percobaan berikutnya kamu sudah tahu harus berhenti atau melompat di mana.",
+    "metaDesc": "Main Level Devil gratis di browser HP & PC: game platformer penuh jebakan tak terduga. Lari, lompat, dan capai pintu keluar di setiap level!"
+  },
+  {
     "id": "own-2048-time-rush",
     "slug": "2048-time-rush",
     "title": "2048 Time Rush",
     "category": "Puzzle",
-    "tags": ["Puzzle", "Merge", "Math", "1 Player", "Mobile"],
+    "tags": [
+      "Puzzle",
+      "Merge",
+      "Math",
+      "1 Player",
+      "Mobile"
+    ],
     "url": "https://gamehihi.com/wp-content/uploads/2026/12/gamehihi-2048-time-rush.html?lang=id",
     "thumb": "/img/2048-time-rush.jpg",
     "width": 960,
     "height": 640,
     "developer": "Nguyễn Tiến Sáng",
     "intro": "2048 Time Rush adalah versi cepat dari puzzle angka 2048 yang klasik. Kamu hanya punya 60 detik, tapi setiap kali menggabungkan ubin, waktumu bertambah – makin besar angka yang digabung, makin banyak bonus waktunya. Atur setiap geseran, buat gabungan beruntun, dan lihat seberapa tinggi skormu sebelum waktu habis. Bisa dimainkan gratis di HP maupun PC tanpa unduh.",
-    "controls": ["Geser layar (HP) atau tombol panah / WASD (PC): menggeser semua ubin", "Dua ubin dengan angka sama bergabung menjadi dua kali lipat", "Setiap gabungan menambah waktu; gabungan besar menambah lebih banyak"],
+    "controls": [
+      "Geser layar (HP) atau tombol panah / WASD (PC): menggeser semua ubin",
+      "Dua ubin dengan angka sama bergabung menjadi dua kali lipat",
+      "Setiap gabungan menambah waktu; gabungan besar menambah lebih banyak"
+    ],
     "tip": "Kumpulkan angka terbesar di satu sudut dan usahakan gabungan beruntun agar waktu terus bertambah.",
     "metaDesc": "Main 2048 Time Rush gratis di browser HP & PC: gabungkan ubin dalam 60 detik, setiap gabungan menambah waktu. Kejar skor tertinggi!"
   }
