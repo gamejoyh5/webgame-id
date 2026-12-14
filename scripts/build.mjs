@@ -185,9 +185,9 @@ h1{font-size:clamp(22px,3.4vw,34px);text-align:center;font-weight:600;margin:10p
 .art{background:var(--card);border-radius:12px;padding:20px 24px;margin-top:28px;box-shadow:0 1px 3px #0001}.art h2{font-size:21px;margin:18px 0 6px}.art h3{font-size:17px;margin:14px 0 4px}.art p,.art li{color:var(--muted)}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:10px}.crumb a{text-decoration:none;color:var(--acc)}
 .play{background:#000;border-radius:12px;overflow:hidden;position:relative}
-.play .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#111}
-.play .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.45)}
-.play .cover .c{position:relative;text-align:center;color:#fff}.play .cover .c img{position:static;filter:none;width:140px;height:140px;object-fit:cover;border-radius:16px;margin:0 auto 12px}
+.play .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:#111;cursor:pointer}
+.play .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:filter .2s}.play .cover:hover img{filter:brightness(.6)}
+.pbtn{position:relative;width:92px;height:92px;border-radius:50%;border:5px solid #fff;background:#22c55e;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s,background .15s}.pbtn svg{width:36px;height:36px;margin-left:6px;fill:#fff}.play .cover:hover .pbtn,.pbtn:focus-visible{transform:scale(1.08);background:#16a34a}@media(max-width:600px){.pbtn{width:68px;height:68px;border-width:4px}.pbtn svg{width:26px;height:26px;margin-left:4px}}
 .btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:12px 28px;cursor:pointer;text-decoration:none}
 .play iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 110px);border:0;background:#000}
 .play .wait{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cfd8ec;font-size:14px;pointer-events:none}
@@ -255,11 +255,11 @@ function gamePage(g, related, cats) {
       { '@type': 'ListItem', position: 3, name: g.title, item: `${SITE.url}/game/${g.slug}/` }] }] };
   const body = `<div class="crumb"><a href="/">Beranda</a> › <a href="/kategori/${catSlug(g.cat)}/">${esc(catLabel(g.cat))}</a> › ${esc(g.title)}</div>
 <h1 style="text-align:left;margin:0 0 12px">${esc(g.title)}</h1>
-<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt="Gambar latar ${esc(g.title)}" width="512" height="384" aria-hidden="true"><div class="c"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="140" height="140"><button class="btn" id="start">▶ Main sekarang</button></div></div>
+<div class="play" id="play"><div class="cover"><img src="${esc(g.thumb)}" alt="${esc(g.title)}" width="1280" height="720" fetchpriority="high"><button class="pbtn" id="start" aria-label="Main ${esc(g.title)} sekarang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></button></div>
 <div class="bar"><span>${esc(g.title)}</span><button id="fs">⛶ Layar penuh</button></div></div>
 <section class="sec"><h2>Game serupa <a href="/kategori/${catSlug(g.cat)}/">Lihat semua</a></h2>${grid(related)}</section>
 ${gameArticle(g)}
-<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');document.getElementById('start').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';f.style.aspectRatio=${JSON.stringify(g.w+'/'+g.h)};var w=document.createElement('div');w.className='wait';w.textContent='Memuat game… game besar bisa butuh 10–30 detik. Jika macet, klik di area game.';c.replaceWith(f);p.insertBefore(w,p.firstChild);f.addEventListener('load',function(){setTimeout(function(){w.remove()},1500)});p.scrollIntoView({behavior:'smooth',block:'start'});};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
+<script>(function(){var u=${JSON.stringify(g.url)},p=document.getElementById('play');p.querySelector('.cover').onclick=function(){var c=p.querySelector('.cover'),f=document.createElement('iframe');f.src=u;f.title=${JSON.stringify(g.title)};f.allow='autoplay; fullscreen; gamepad';f.setAttribute('allowfullscreen','');f.loading='eager';f.style.aspectRatio=${JSON.stringify(g.w+'/'+g.h)};var w=document.createElement('div');w.className='wait';w.textContent='Memuat game… game besar bisa butuh 10–30 detik. Jika macet, klik di area game.';c.replaceWith(f);p.insertBefore(w,p.firstChild);f.addEventListener('load',function(){setTimeout(function(){w.remove()},1500)});p.scrollIntoView({behavior:'smooth',block:'start'});};document.getElementById('fs').onclick=function(){var e=p.querySelector('iframe')||p;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};})();</script>`;
   return layout({ title: fitTitle(g.title), desc, canon: `/game/${g.slug}/`, body, cats, activeCat: catSlug(g.cat), ld, ogImage: g.thumb });
 }
 
