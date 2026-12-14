@@ -1,5 +1,35 @@
 [
   {
+    "id": "own-auto-lot",
+    "slug": "auto-lot",
+    "title": "Auto Lot: Car Dealer Tycoon",
+    "category": "Simulation",
+    "tags": [
+      "Simulation",
+      "Tycoon",
+      "Car",
+      "Business",
+      "3D",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://taploka.io/main/auto-lot",
+    "external": true,
+    "thumb": "https://taploka.io/storage/banners/01M5QMJXAVZFCBY0XBEJAAQ00Y.webp",
+    "width": 1280,
+    "height": 720,
+    "developer": "Taploka",
+    "intro": "Auto Lot: Car Dealer Tycoon adalah game simulasi showroom mobil dan motor bekas dalam diorama 3D dengan ratusan model kendaraan. Ikut lelang mobil mulai dari puluhan juta sampai miliaran rupiah, adu tawar dengan dealer lain, lalu periksa kondisi dan dokumen kendaraan sebelum membeli. Setelah itu cuci, servis, foto, dan pasang iklan agar cepat laku. Layani pembeli tunai maupun pembeli kredit leasing dengan DP, nego harga lewat chat, dan kembangkan showroom-mu menjadi dealer terbesar. Gratis dimainkan di HP maupun PC tanpa unduh.",
+    "controls": [
+      "Ketuk atau klik tombol di layar untuk memilih menu dan kendaraan",
+      "Buka Balai Lelang untuk menawar mobil, beli laporan kondisi sebelum menawar",
+      "Cuci, servis, foto, lalu pasang iklan supaya kendaraan cepat terjual",
+      "Pilih nego Chat atau Cepat saat pembeli menawar harga"
+    ],
+    "tip": "Hitung biaya lelang 2% dan ongkos transport sebelum menawar supaya tidak rugi. Beli laporan kondisi untuk mobil mahal agar tidak salah pilih kendaraan rusak.",
+    "metaDesc": "Main Auto Lot: Car Dealer Tycoon gratis di browser HP & PC: lelang mobil, servis, pasang iklan, dan jual ke pembeli tunai maupun kredit!"
+  },
+  {
     "id": "own-juragan-dapur-simulator",
     "slug": "juragan-dapur-simulator",
     "title": "Juragan Dapur Simulator",
