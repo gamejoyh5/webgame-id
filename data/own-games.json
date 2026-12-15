@@ -1,5 +1,31 @@
 [
   {
+    "id": "own-country-wheels",
+    "slug": "country-wheels",
+    "title": "Country Wheels",
+    "category": "Racing",
+    "tags": [
+      "Racing",
+      "Physics",
+      "Car",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://webgame-id.netlify.app/games/country-wheels/?lang=id",
+    "thumb": "/img/country-wheels.jpg",
+    "width": 960,
+    "height": 640,
+    "developer": "Yorimichi Games (よりみちゲーム)",
+    "intro": "Country Wheels adalah game balap fisika yang unik: bentuk negara yang kamu pilih berubah menjadi dua roda mobil. Pilih negara dari peta atau daftar, tekan Mulai, lalu lihat seberapa jauh mobilmu bisa melaju melewati 7 rintangan – jalan bergelombang, polisi tidur, tangga, jungkat-jungkit, lubang, tanjakan curam, dan tumpukan peti. Tidak ada unsur acak, jadi negara yang sama selalu memberi hasil yang sama. Cari negara tercepat! Ide game asli: 都道府県ラリー karya Yorimichi Games (よりみちゲーム).",
+    "controls": [
+      "Pilih negara di peta atau dari daftar – bentuknya jadi roda mobil",
+      "Tekan Mulai: mobil berjalan sendiri, tanpa kontrol",
+      "Kalah jika mobil terbalik, jatuh ke lubang, atau diam 3 detik"
+    ],
+    "tip": "Negara dengan bentuk yang lebih bulat biasanya menggelinding lebih mulus; bandingkan beberapa negara untuk mencari waktu tercepat.",
+    "metaDesc": "Main Country Wheels gratis: bentuk negara jadi roda mobil! Lewati 7 rintangan dan cari negara tercepat. Bisa di HP & PC tanpa unduh."
+  },
+  {
     "id": "own-auto-lot",
     "slug": "auto-lot",
     "title": "Auto Lot: Car Dealer Tycoon",
