@@ -1,5 +1,34 @@
 [
   {
+    "id": "own-juragan-kos",
+    "slug": "juragan-kos",
+    "title": "Juragan Kos: Wisma Tycoon",
+    "category": "Simulation",
+    "tags": [
+      "Simulation",
+      "Tycoon",
+      "Management",
+      "Business",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://taploka.io/main/juragan-kos",
+    "external": true,
+    "thumb": "https://taploka.io/storage/banners/01M5K77T36T5V9YZ9JA1C4GSQ5.webp",
+    "width": 1280,
+    "height": 720,
+    "developer": "Taploka",
+    "intro": "Juragan Kos: Wisma Tycoon adalah game simulasi bisnis kos-kosan. Kamu mulai dari wisma warisan yang hanya punya tiga kamar sederhana, lalu memilih jenis kos putra, putri, atau campur. Seleksi calon penghuni sesuai anggaran dan kebutuhan mereka, tentukan sewa bulanan atau tahunan, perbaiki kamar, isi token listrik, dan renovasi dari kelas D sampai suite Eksklusif. Tambah kamar dan lantai, pasang WiFi serta fasilitas lain, jaga reputasi saat musim mahasiswa baru, lalu buka cabang di sekitar kampus, pabrik, rumah sakit, dan pusat kota. Gratis dimainkan di HP maupun PC tanpa unduh, tersedia dalam Bahasa Indonesia dan Inggris.",
+    "controls": [
+      "Ketuk atau klik kamar dan calon penghuni untuk memilih tindakan",
+      "Gunakan tab Wisma, Calon, Penghuni, Bangun, dan Lainnya untuk mengelola kos",
+      "Buka tab Bangun untuk menambah kamar, lantai, dan fasilitas",
+      "Progres tersimpan di akun Taploka; waktu game berhenti saat game ditutup"
+    ],
+    "tip": "Peringkat dihitung dari jumlah kamar-bulan yang terisi, jadi rawat kamar dan tangani tunggakan dengan cepat agar hunian tetap penuh dan stabil.",
+    "metaDesc": "Main Juragan Kos: Wisma Tycoon gratis di HP & PC: pilih penghuni, atur sewa, renovasi kamar, dan bangun bisnis kos sampai punya banyak cabang!"
+  },
+  {
     "id": "own-country-wheels",
     "slug": "country-wheels",
     "title": "Country Wheels",
