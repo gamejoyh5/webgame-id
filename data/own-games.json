@@ -1,5 +1,32 @@
 [
   {
+    "id": "own-snake-2048",
+    "slug": "snake-2048",
+    "title": "Snake 2048",
+    "category": "Arcade",
+    "tags": [
+      "Arcade",
+      "Merge",
+      "Snake",
+      ".io",
+      "3D",
+      "Mobile"
+    ],
+    "url": "https://gamejoyh5.github.io/webgame-id/games/snake-2048/",
+    "thumb": "/img/snake-2048.jpg",
+    "width": 960,
+    "height": 640,
+    "developer": "Nguyễn Tiến Sáng",
+    "intro": "Snake 2048 adalah game arena 3D yang memadukan ular dan puzzle angka 2048. Kendalikan rantai kubus bernomor, kumpulkan kubus di lantai yang angkanya tidak lebih besar dari kepalamu, dan gabungkan angka yang sama supaya ularmu makin besar. Potong ekor ular yang lebih kecil, kabur dari pemburu yang lebih besar, ambil power-up x2, Ngebut, Magnet dan Perisai, serta hindari koin merah ÷2. Bisa dimainkan gratis di HP maupun PC.",
+    "controls": [
+      "PC: gerakkan mouse atau WASD/panah untuk mengarahkan, tahan klik kiri / Spasi untuk ngebut",
+      "HP: geser layar untuk mengarahkan, tombol ⚡ atau ketuk dua kali untuk ngebut",
+      "Hanya kubus ≤ angka kepalamu yang bisa diambil; hindari koin merah ÷2"
+    ],
+    "tip": "Ambil kubus kecil dulu untuk menggabungkan kepala, lalu incar ekor ular yang lebih kecil dan pakai Perisai saat dikejar pemburu.",
+    "metaDesc": "Main Snake 2048 gratis: ular kubus 3D, gabungkan angka 2048, potong ekor ular kecil dan kabur dari pemburu. Bisa di HP & PC tanpa unduh."
+  },
+  {
     "id": "own-juragan-kos",
     "slug": "juragan-kos",
     "title": "Juragan Kos: Wisma Tycoon",
