@@ -1,5 +1,33 @@
 [
   {
+    "id": "own-rusun-kumuh-simulator",
+    "slug": "rusun-kumuh-simulator",
+    "title": "Rusun Kumuh Simulator",
+    "category": "Simulation",
+    "tags": [
+      "Simulation",
+      "Simulator",
+      "Management",
+      "Building",
+      "1 Player",
+      "Mobile"
+    ],
+    "url": "https://rusun-kumuh-simulator.phuongdev.workers.dev/",
+    "thumb": "https://gamehihi.com/wp-content/uploads/2026/12/Rusun-Kumuh-Simulator.jpg",
+    "width": 960,
+    "height": 640,
+    "developer": "Lê Minh Phương",
+    "intro": "Rusun Kumuh Simulator adalah game simulasi renovasi rusun berbahasa Indonesia. Kamu berperan sebagai Bima yang mewarisi rusun kumuh peninggalan Kakek Darto. Perbaiki pipa bocor, kabel korslet, bersihkan sampah dan usir tikus, lalu ubah rusun tua itu menjadi apartemen mewah. Setiap warga punya keluhan dan kesabaran terbatas: tagih sewa tepat waktu, jaga stamina Bima, kumpulkan combo dan tip, renovasi unit dari Kumuh sampai Mewah, naikkan kelas gedung dari D sampai S, dan kalahkan Pak Bondan. Gratis, tanpa unduh, bisa dimainkan di HP maupun PC.",
+    "controls": [
+      "Klik/ketuk lantai untuk berjalan, atau pakai WASD/tombol panah",
+      "Klik/ketuk warga, pintu, sampah, pipa atau tikus untuk bertindak",
+      "Tahan klik untuk memperbaiki pipa bocor; klik 3 kali untuk ganti bohlam",
+      "Klik koin di atas pintu (jam 07.00–12.00) untuk menagih sewa"
+    ],
+    "tip": "Tangani dulu warga yang kesabarannya paling sedikit, tagih sewa sebelum jam 12.00 agar tidak kena potongan 20%, dan minum Kopi Warung saat stamina Bima hampir habis.",
+    "metaDesc": "Main Rusun Kumuh Simulator gratis: bantu Bima perbaiki pipa bocor, kabel korslet, sampah dan tikus, lalu ubah rusun kumuh jadi rusun mewah. Tanpa unduh."
+  },
+  {
     "id": "own-snake-2048",
     "slug": "snake-2048",
     "title": "Snake 2048",
