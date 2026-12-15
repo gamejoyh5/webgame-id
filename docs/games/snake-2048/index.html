@@ -107,6 +107,8 @@ const CC_LANG = { VN: 'vi', ID: 'id', BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt', IN
 const TZ_LANG = [[/Ho_Chi_Minh|Saigon/, 'vi'], [/Jakarta|Makassar|Jayapura|Pontianak/, 'id'], [/Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe|Lisbon/, 'pt'], [/Kolkata|Calcutta/, 'hi'], [/Tokyo/, 'ja'], [/Bangkok/, 'th'], [/Madrid|Mexico_City|Monterrey|Bogota|Lima|Argentina|Buenos_Aires|Santiago|Caracas|Guayaquil|La_Paz|Asuncion|Montevideo|Panama|Costa_Rica|Guatemala|El_Salvador|Tegucigalpa|Managua|Havana|Santo_Domingo|Puerto_Rico|Cancun|Merida|Chihuahua|Tijuana|Hermosillo|Mazatlan/, 'es']];
 let lang = 'en', manualLang = false;
 try { const s = localStorage.getItem('snake2048_lang'); if (I18N[s]) { lang = s; manualLang = true; } } catch (e) {}
+// ?lang= on the link (set by each site) wins over everything else
+try { const q = new URLSearchParams(location.search).get('lang'); if (q && I18N[q.toLowerCase()]) { lang = q.toLowerCase(); manualLang = true; } } catch (e) {}
 if (!manualLang) {
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   const hit = TZ_LANG.find(([re]) => re.test(tz));
