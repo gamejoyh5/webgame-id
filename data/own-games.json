@@ -1,5 +1,31 @@
 [
   {
+    "id": "own-messy-cat",
+    "slug": "messy-cat",
+    "title": "Messy Cat",
+    "category": "Casual",
+    "tags": [
+      "Casual",
+      "Simulation",
+      "Cat",
+      "3D",
+      "1 Player"
+    ],
+    "url": "https://messycat.balaenastudio.com/en/",
+    "thumb": "/img/messy-cat.jpg",
+    "width": 1280,
+    "height": 720,
+    "developer": "Balaena Studio",
+    "intro": "Messy Cat adalah game kucing 3D sudut pandang orang pertama buatan Balaena Studio. Kamu jadi kucing rumahan yang nakal: jatuhkan gelas dan kaleng dari meja, injak cat dan tinggalkan jejak kaki di seluruh rumah. Di mode 3 menit dan Tanpa Batas kamu harus membuat berantakan sambil menghindari pemilik yang berpatroli, sedangkan mode Santai tanpa batas waktu dan tanpa kejaran. Game ini dibagikan ulang dengan izin pengembang; tampilan dalam game berbahasa Inggris.",
+    "controls": [
+      "WASD untuk bergerak, SHIFT untuk lari, SPACE untuk lompat",
+      "Klik kiri/kanan untuk memukul dengan kaki depan",
+      "Di HP, pakai joystick dan tombol di layar"
+    ],
+    "tip": "Jatuhkan barang sebanyak mungkin, lalu lari dengan SHIFT saat pemilik mendekat. Pilih mode Santai kalau ingin bermain tanpa dikejar.",
+    "metaDesc": "Main Messy Cat gratis: jadi kucing nakal, jatuhkan barang dari meja, tinggalkan jejak cat dan hindari pemilikmu. Game kucing 3D di HP & PC."
+  },
+  {
     "id": "own-rusun-kumuh-simulator",
     "slug": "rusun-kumuh-simulator",
     "title": "Rusun Kumuh Simulator",
